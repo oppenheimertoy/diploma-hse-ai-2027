@@ -8,10 +8,10 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english,russian]{babel}
 
-% --- Поля и типографика (стандарт ФКН НИУ ВШЭ) ---
-\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+% --- Поля и типографика (ГОСТ Р 7.0.11-2011, как в примере ФКН НИУ ВШЭ) ---
+\usepackage[left=25mm, right=10mm, top=20mm, bottom=20mm]{geometry}
 \usepackage{setspace}
-\onehalfspacing % 1.25–1.5 интервала (для более плотной верстки как в примере можно заменить на \setstretch{1.25})
+\setstretch{1.5}
 \usepackage{indentfirst}
 \setlength{\parindent}{1.25cm}
 \usepackage{microtype}
@@ -44,87 +44,113 @@
 
 \begin{document}
 
-% ==============================================================================
 % ТИТУЛЬНЫЙ ЛИСТ (ФКН НИУ ВШЭ)
-% ==============================================================================
 \begin{titlepage}
 \singlespacing
 \begin{center}
-    {\small\bfseries
+    {\bfseries
     ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ\\
     УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
     «НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ УНИВЕРСИТЕТ\\
-    «ВЫСШАЯ ШКОЛА ЭКОНОМИКИ»»\\[1\baselineskip]}
+    «ВЫСШАЯ ШКОЛА ЭКОНОМИКИ»\\
+    ФАКУЛЬТЕТ КОМПЬЮТЕРНЫХ НАУК\par}
 
-    {\normalsize ФАКУЛЬТЕТ КОМПЬЮТЕРНЫХ НАУК\\[2.2cm]}
+    \vspace{1.5cm}
 
-    {\large Ротанков Иван Владимирович\\[1.2cm]}
+    \underline{Ротанков Иван Владимирович}
 
-    % Для магистратуры замените на: МАГИСТЕРСКАЯ ДИССЕРТАЦИЯ
-    {\large\bfseries ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА\\[0.8cm]}
+    \vspace{2.0cm}
 
-    {\Large\bfseries Контекстно-зависимое обнаружение нарушений выполнения\\
-    программ микроконтроллера по анализу энергопотребления\\[0.6cm]}
-    {\Large Context-Aware Detection of MCU Execution Violations\\
-    Through Power Consumption Analysis\\[1.4cm]}
+    {\bfseries МАГИСТЕРСКАЯ ДИССЕРТАЦИЯ\par}
 
-    {\normalsize
-    по направлению подготовки 01.04.02 Прикладная математика и информатика\\
-    образовательная программа «[Название образовательной программы]»}
+    \vspace{0.5cm}
+
+    {\bfseries
+    \underline{Программно-аппаратный комплекс обнаружения аномалий выполнения}\\[0.15cm]
+    \underline{программ микроконтроллера на основе анализа энергопотребления}\\[0.35cm]
+    \underline{Hardware-Software System for Detecting Anomalies in Microcontroller}\\[0.15cm]
+    \underline{Program Execution Based on Power Consumption Analysis}\par}
+
+    \vspace{1.5cm}
+
+    по направлению подготовки \underline{01.04.02 Прикладная математика и информатика}\\[0.15cm]
+    образовательная программа «Искусственный интеллект»
 \end{center}
 
 \vfill
 
 \noindent
-\begin{minipage}[b]{0.45\textwidth}
+\begin{minipage}[t]{0.45\textwidth}
     \raggedright
-    Студент\\[1.2cm]
-    \rule{4.8cm}{0.4pt}\\[0.15cm]
-    И.\,В. Ротанков
+    Студент\\
+    \phantom{Преподаватель}\\[0.6cm]
+    \rule{5.0cm}{0.4pt}\\[0.15cm]
+    И.В. Ротанков
 \end{minipage}
 \hfill
-\begin{minipage}[b]{0.50\textwidth}
+\begin{minipage}[t]{0.50\textwidth}
     \raggedleft
     Научный руководитель\\
-    {[Должность, департамент]}\\[1.2cm]
-    \rule{4.8cm}{0.4pt}\\[0.15cm]
-    И.\,О. Руководителя
+    Преподаватель, ДБДИП НИУ ВШЭ\\[0.6cm]
+    \rule{5.0cm}{0.4pt}\\[0.15cm]
+    М.И. Блуменау
 \end{minipage}
 
-\vspace{1.8cm}
+\vspace{1.05cm}
 \begin{center}
     Москва 2027
 \end{center}
 \end{titlepage}
 
-% ==============================================================================
 % СОДЕРЖАНИЕ
-% ==============================================================================
 \setcounter{page}{2}
 \tableofcontents
 \newpage
 
-% ==============================================================================
 % АННОТАЦИЯ
-% ==============================================================================
 \section*{Аннотация}
 \addcontentsline{toc}{section}{Аннотация}
 
-Работа посвящена исследованию и разработке аппаратно-программной системы независимого обнаружения несанкционированных изменений в выполнении программ управления микроконтроллеров на основе контекстно-зависимого анализа побочного канала энергопотребления.
+Работа посвящена исследованию и разработке программно-аппаратного комплекса независимого обнаружения аномалий выполнения программ управления микроконтроллеров на основе контекстно-зависимого анализа побочного канала энергопотребления.
 
-\textbf{Объектом исследования} являются циклические программы управления микроконтроллеров семейства ARM Cortex-M (STM32F303); \textbf{предметом} — методы обнаружения аномалий выполнения во временных рядах энергопотребления с учётом независимо наблюдаемых входных данных процесса.
+Объектом исследования являются циклические программы управления микроконтроллеров семейства ARM Cortex-M (STM32F303); предметом — методы обнаружения аномалий выполнения во временных рядах энергопотребления с учётом независимо наблюдаемых входных данных процесса.
 
-\textbf{Ключевые слова:} побочные каналы, анализ энергопотребления, обнаружение аномалий во временных рядах, микроконтроллеры, STM32F303, контекстно-зависимый мониторинг, TVLA, информационная безопасность КФС.
+Цель работы — разработать и экспериментально проверить аппаратно-программный метод контекстно-зависимого обнаружения нарушений выполнения программ микроконтроллера по каналу энергопотребления при фиксированном бюджете ложных срабатываний и ограничении на задержку обнаружения.
+
+Использованные методы включают: асинхронный захват трасс тока питания (NUCLEO-F303RE, измерительный шунт, осциллограф Rigol DS1054Z) и программное выравнивание фазового джиттера; статистическую верификацию физической наблюдаемости (TVLA); сравнение статических (PCA + расстояние Махаланобиса, Isolation Forest), временных (AR/ARMA, ARX, VAR) и компактных нейросетевых моделей (1D-CNN, автоэнкодер) в строгом протоколе валидации без утечек данных.
+
+\section*{Ключевые слова}
+
+Побочные каналы, анализ энергопотребления, обнаружение аномалий во временных рядах, микроконтроллеры, ARM Cortex-M, STM32F303, контекстно-зависимый мониторинг, TVLA, информационная безопасность киберфизических систем.
 
 \newpage
 
-% ==============================================================================
+% ABSTRACT
+\begin{otherlanguage}{english}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+
+This work is devoted to the research and development of a hardware-software system for independent detection of anomalies in microcontroller program execution based on context-aware power side-channel analysis.
+
+The object of the study is cyclic control program execution on ARM Cortex-M microcontrollers (STM32F303); the subject is methods for detecting execution anomalies in power consumption time series using independently observed process inputs.
+
+The goal of the work is to develop and experimentally validate a hardware-software method for context-aware detection of microcontroller program execution violations via the power consumption channel under a fixed false alarm budget and a bounded detection delay.
+
+Methods include asynchronous power trace acquisition (NUCLEO-F303RE, shunt resistor, Rigol DS1054Z oscilloscope) with software phase-jitter alignment; statistical verification of physical observability (TVLA); and comparison of static (PCA with Mahalanobis distance, Isolation Forest), time-series (AR/ARMA, ARX, VAR), and compact neural network models (1D-CNN, autoencoder) within a strict leakage-free validation protocol.
+
+\section*{Keywords}
+
+Side-channel analysis, power consumption analysis, time-series anomaly detection, microcontrollers, ARM Cortex-M, STM32F303, context-aware monitoring, TVLA, cyber-physical systems security.
+\end{otherlanguage}
+
+\newpage
+
+
 % 1. ВВЕДЕНИЕ
-% ==============================================================================
 \section{Введение}
 
 \subsection{Актуальность исследования}
-\textit{[Краткое обоснование актуальности: уязвимость промышленных контроллеров и встраиваемых систем к подмене логики управления через скомпрометированную инженерную среду; ограничения статической проверки прошивки (Secure Boot) и сетевых IDS; необходимость физически изолированного рубежа контроля по побочному каналу энергопотребления.]}
+\textit{[Чуть позже добавлю актуальность]}
 
 \subsection{Объект и предмет исследования}
 Объектом исследования является процесс выполнения циклических программ управления на микроконтроллерах встраиваемых систем (на примере STM32F303).
@@ -148,9 +174,7 @@
 
 \newpage
 
-% ==============================================================================
 % 2. ОБЗОР ЛИТЕРАТУРЫ
-% ==============================================================================
 \section{Обзор литературы}
 
 \subsection{Методы контроля выполнения программ встраиваемых систем по побочным каналам}
@@ -262,9 +286,7 @@ USB Side-Channel~\cite{usb_sca} & Измерения питания для вы�
 
 \newpage
 
-% ==============================================================================
 % 3–5. ЗАГОТОВКИ ПОСЛЕДУЮЩИХ РАЗДЕЛОВ
-% ==============================================================================
 \section{Постановка задачи и методология}
 
 \subsection{Формальная постановка задачи}
@@ -289,67 +311,7 @@ USB Side-Channel~\cite{usb_sca} & Измерения питания для вы�
 
 \newpage
 
-% ==============================================================================
 % СПИСОК ЛИТЕРАТУРЫ
-% ==============================================================================
 \printbibliography[heading=bibintoc, title={Список литературы}]
-
-\newpage
-
-% ==============================================================================
-% ПРИЛОЖЕНИЯ
-% ==============================================================================
-\appendix
-\renewcommand{\thesection}{\Asbuk{section}}
-
-\section{Список сокращений}
-
-\begin{table}[htbp]
-\centering
-\caption{Основные сокращения, используемые в работе.}
-\label{tab:abbr}
-\small
-\begin{tabularx}{\textwidth}{>{\bfseries}p{3.5cm} X}
-\toprule
-Сокращение & \textbf{Расшифровка} \\
-\midrule
-АЦП (ADC) & Аналого-цифровой преобразователь \\
-ВКР & Выпускная квалификационная работа \\
-КФС (CPS) & Киберфизическая система \\
-МК (MCU) & Микроконтроллер \\
-ПЛК (PLC) & Программируемый логический контроллер \\
-CFG & Control-Flow Graph — граф потока управления \\
-HMM & Hidden Markov Model — скрытая марковская модель \\
-IDS & Intrusion Detection System — система обнаружения вторжений \\
-TVLA & Test Vector Leakage Assessment — статистический тест оценки утечек \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Календарный план работы над ВКР}
-
-\begin{table}[htbp]
-\centering
-\caption{План выполнения этапов ВКР на учебный год (финальная готовность — до 10 мая 2027~г.).}
-\label{tab:plan}
-\footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X}
-\toprule
-Этап & \textbf{Сроки} & \textbf{Ключевые задачи и артефакты} \\
-\midrule
-1. Сборка стенда и пайплайн & 5 дек -- 25 дек 2026 & Проверка Rigol DS1054Z (24~Мпт / 100~МГц), подготовка NUCLEO-F303RE (шунт 10--15~Ом, чистое питание, HSE, GPIO-триггер), скрипт пакетного захвата и выравнивания, прогон на PMD-Dataset. \\
-\addlinespace
-2. Proof of Concept (Go/No-Go) & 26 дек 2026 -- 25 янв 2027 & Прошивки Baseline, A, B, C; пилотные трассы (open-loop, interleaving); тест TVLA ($|t| > 4{,}5$), даунсэмплинг и сравнение PCA + Махаланобис vs ARX/Ridge с контекстом. \\
-\addlinespace
-3. Сбор основного датасета & 26 янв -- 25 фев 2027 & Все 6 типов модификаций (включая редкую активацию и правку RAM), closed-loop симуляция, $\sim 3$ экземпляра STM32F303, второй алгоритм управления, вариации температуры и питания. \\
-\addlinespace
-4. Моделирование и абляции & 26 фев -- 25 мар 2027 & Сравнение простых проверок, статических, временных моделей и 1D-CNN/AE; абляции при бюджете $\lambda \le \alpha$; оценка переноса на другую плату и ресурсных требований. \\
-\addlinespace
-5. Написание текста ВКР & 26 мар -- 25 апр 2027 & Финализация графиков, таблиц, анализа ошибок и границ применимости; публикация кода и структуры датасета; итеративное ревью глав с научным руководителем. \\
-\addlinespace
-6. Правки и предзащита & 26 апр -- 10 мая 2027 & Устранение замечаний, нормоконтроль, антиплагиат, подготовка презентации и текста доклада. Полная готовность к 10 мая 2027~г. \\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 \end{document}
