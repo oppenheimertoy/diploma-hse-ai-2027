@@ -1,5 +1,5 @@
-./docs/examples
-./docs/hse-rules
+docs/examples
+docs/hse-rules
 # всякая мерзость латекса
 *.aux
 *.log
